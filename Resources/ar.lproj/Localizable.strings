@@ -1,0 +1,214 @@
+/*
+  Localizable.strings (Arabic)
+  TSHRetailPOS
+
+  Arabic translations for TSH Retail Dora POS
+*/
+
+// MARK: - Common
+"app_name" = "TSH POS";
+"loading" = "جاري التحميل...";
+"error" = "خطأ";
+"success" = "نجاح";
+"cancel" = "إلغاء";
+"confirm" = "تأكيد";
+"save" = "حفظ";
+"delete" = "حذف";
+"edit" = "تعديل";
+"add" = "إضافة";
+"search" = "بحث";
+"close" = "إغلاق";
+"done" = "تم";
+"retry" = "إعادة المحاولة";
+"yes" = "نعم";
+"no" = "لا";
+"ok" = "حسناً";
+"back" = "رجوع";
+"next" = "التالي";
+"clear" = "مسح";
+
+// MARK: - Tab Bar
+"tab_dashboard" = "الرئيسية";
+"tab_products" = "المنتجات";
+"tab_new_sale" = "بيع جديد";
+"tab_customers" = "العملاء";
+"tab_settings" = "الإعدادات";
+
+// MARK: - Authentication
+"login" = "تسجيل الدخول";
+"logout" = "تسجيل الخروج";
+"email" = "البريد الإلكتروني";
+"password" = "كلمة المرور";
+"login_button" = "دخول";
+"login_error" = "فشل تسجيل الدخول";
+"invalid_credentials" = "البريد الإلكتروني أو كلمة المرور غير صحيحة";
+"logout_confirm" = "هل تريد تسجيل الخروج؟";
+
+// MARK: - Dashboard
+"dashboard_title" = "الرئيسية";
+"today_sales" = "مبيعات اليوم";
+"today_transactions" = "عدد المعاملات";
+"quick_actions" = "إجراءات سريعة";
+"new_sale" = "بيع جديد";
+"search_product" = "بحث عن منتج";
+"view_customers" = "العملاء";
+"daily_report" = "التقرير اليومي";
+
+// MARK: - Products
+"products_title" = "المنتجات";
+"all_categories" = "جميع الفئات";
+"search_products" = "ابحث عن منتج...";
+"scan_barcode" = "مسح الباركود";
+"scan_image" = "التعرف بالصورة";
+"product_details" = "تفاصيل المنتج";
+"price" = "السعر";
+"stock" = "المخزون";
+"in_stock" = "متوفر";
+"low_stock" = "كمية قليلة";
+"out_of_stock" = "نفذ";
+"category" = "الفئة";
+"sku" = "رمز المنتج";
+"barcode" = "الباركود";
+"add_to_cart" = "إضافة للسلة";
+
+// MARK: - Cart & Sale
+"cart" = "السلة";
+"cart_empty" = "السلة فارغة";
+"quantity" = "الكمية";
+"unit_price" = "سعر الوحدة";
+"line_total" = "الإجمالي";
+"subtotal" = "المجموع الفرعي";
+"discount" = "الخصم";
+"total" = "الإجمالي";
+"checkout" = "إتمام البيع";
+"clear_cart" = "مسح السلة";
+"remove_item" = "حذف المنتج";
+
+// MARK: - Discount
+"apply_discount" = "تطبيق خصم";
+"discount_type" = "نوع الخصم";
+"fixed_amount" = "مبلغ ثابت";
+"percentage" = "نسبة مئوية";
+"item_discount" = "خصم على المنتج";
+"invoice_discount" = "خصم على الفاتورة";
+
+// MARK: - Payment
+"payment_method" = "طريقة الدفع";
+"cash" = "نقدي";
+"credit" = "آجل";
+"amount_paid" = "المبلغ المدفوع";
+"amount_due" = "المبلغ المتبقي";
+"complete_sale" = "إتمام البيع";
+"payment_received" = "تم استلام المبلغ";
+
+// MARK: - Customer
+"customers_title" = "العملاء";
+"search_customers" = "ابحث عن عميل...";
+"walk_in_customer" = "زبون نقدي";
+"select_customer" = "اختر عميل";
+"customer_details" = "تفاصيل العميل";
+"credit_limit" = "الحد الائتماني";
+"credit_balance" = "الرصيد المستحق";
+"available_credit" = "الرصيد المتاح";
+"credit_blocked" = "محظور - تجاوز الحد الائتماني";
+"phone" = "الهاتف";
+"address" = "العنوان";
+"payment_history" = "سجل المدفوعات";
+"record_payment" = "تسجيل دفعة";
+
+// MARK: - Receipt
+"receipt" = "الفاتورة";
+"receipt_number" = "رقم الفاتورة";
+"date" = "التاريخ";
+"time" = "الوقت";
+"salesperson" = "البائع";
+"print_receipt" = "طباعة الفاتورة";
+"share_whatsapp" = "مشاركة عبر واتساب";
+"receipt_printed" = "تمت الطباعة";
+"print_error" = "فشل الطباعة";
+
+// MARK: - Returns
+"returns_title" = "المرتجعات";
+"new_return" = "مرتجع جديد";
+"search_invoice" = "ابحث عن فاتورة...";
+"select_items" = "اختر المنتجات للإرجاع";
+"return_quantity" = "الكمية المرتجعة";
+"return_reason" = "سبب الإرجاع";
+"refund_method" = "طريقة الاسترداد";
+"cash_refund" = "استرداد نقدي";
+"credit_adjustment" = "خصم من الرصيد";
+"process_return" = "إتمام المرتجع";
+"return_success" = "تم تسجيل المرتجع بنجاح";
+
+// MARK: - Sales History
+"sales_history" = "سجل المبيعات";
+"today" = "اليوم";
+"yesterday" = "أمس";
+"this_week" = "هذا الأسبوع";
+"this_month" = "هذا الشهر";
+"filter_by_date" = "تصفية حسب التاريخ";
+"view_details" = "عرض التفاصيل";
+"reprint_receipt" = "إعادة طباعة الفاتورة";
+
+// MARK: - Daily Report
+"daily_report_title" = "التقرير اليومي";
+"total_sales" = "إجمالي المبيعات";
+"cash_sales" = "المبيعات النقدية";
+"credit_sales" = "المبيعات الآجلة";
+"total_transactions" = "عدد المعاملات";
+"total_refunds" = "إجمالي المرتجعات";
+"net_sales" = "صافي المبيعات";
+"payments_received" = "المدفوعات المستلمة";
+"top_products" = "المنتجات الأكثر مبيعاً";
+
+// MARK: - Settings
+"settings_title" = "الإعدادات";
+"printer_settings" = "إعدادات الطابعة";
+"connect_printer" = "اتصال بالطابعة";
+"disconnect_printer" = "قطع الاتصال";
+"printer_connected" = "الطابعة متصلة";
+"printer_disconnected" = "الطابعة غير متصلة";
+"test_print" = "طباعة تجريبية";
+"sync_settings" = "إعدادات المزامنة";
+"force_sync" = "مزامنة الآن";
+"last_sync" = "آخر مزامنة";
+"sync_in_progress" = "جاري المزامنة...";
+"sync_complete" = "تمت المزامنة";
+"sync_failed" = "فشلت المزامنة";
+"account" = "الحساب";
+"about" = "حول التطبيق";
+"version" = "الإصدار";
+
+// MARK: - Sync Status
+"offline_mode" = "الوضع غير متصل";
+"online" = "متصل";
+"offline" = "غير متصل";
+"pending_sync" = "بانتظار المزامنة";
+"items_pending" = "عناصر بانتظار المزامنة";
+
+// MARK: - Errors
+"network_error" = "خطأ في الاتصال";
+"server_error" = "خطأ في الخادم";
+"unknown_error" = "حدث خطأ غير متوقع";
+"try_again" = "حاول مرة أخرى";
+"no_internet" = "لا يوجد اتصال بالإنترنت";
+"credit_exceeded" = "تم تجاوز الحد الائتماني";
+"insufficient_stock" = "الكمية غير متوفرة";
+"sale_blocked" = "لا يمكن إتمام البيع";
+
+// MARK: - Confirmation Messages
+"confirm_clear_cart" = "هل تريد مسح السلة؟";
+"confirm_delete_item" = "هل تريد حذف هذا المنتج؟";
+"confirm_complete_sale" = "هل تريد إتمام البيع؟";
+"confirm_process_return" = "هل تريد إتمام المرتجع؟";
+
+// MARK: - Success Messages
+"sale_completed" = "تم إتمام البيع بنجاح";
+"payment_recorded" = "تم تسجيل الدفعة بنجاح";
+"return_completed" = "تم إتمام المرتجع بنجاح";
+
+// MARK: - Shop Info (for receipt)
+"shop_name" = "TSH Retail Dora";
+"shop_address" = "بغداد - الدورة";
+"shop_phone" = "009647718181100";
+"thank_you" = "شكراً لزيارتكم";

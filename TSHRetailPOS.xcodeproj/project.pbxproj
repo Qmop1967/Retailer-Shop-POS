@@ -1,0 +1,758 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		039465E0EC88556D17AD2DFE /* BluetoothPrinterManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB57510545038868298AD6F8 /* BluetoothPrinterManager.swift */; };
+		0A266CC2C482758BD90A18DA /* SalesHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FCE09A3E2F787FAB99DC9B5 /* SalesHistoryView.swift */; };
+		0F2C5031701D6D9ACEB563C3 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 12146E3CB2BE59C8E2707651 /* FirebaseAuth */; };
+		1881B6E64AAABDF50D53091C /* ZohoInventoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE24C88883F0F3DAFC32B682 /* ZohoInventoryService.swift */; };
+		23BA44F9ED6BB38672128FB0 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A6E682573C79972053685C06 /* FirebaseFirestore */; };
+		23DD06F8B6D5E9AF2BC05FC2 /* ZohoAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319217DB8E99482C07FC5073 /* ZohoAuthService.swift */; };
+		275D46563187DA59DAF2E453 /* Salesperson.swift in Sources */ = {isa = PBXBuildFile; fileRef = F602BF479DA28BEB314AEF60 /* Salesperson.swift */; };
+		304891C3959C00160B3E4C18 /* ZohoSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38AFDB256907584DEFA31872 /* ZohoSetupView.swift */; };
+		336BE70D9E9934A3FED0BAD7 /* FirebaseAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E5CEF71935557D4F9243407 /* FirebaseAuthService.swift */; };
+		366D7DC2D9DA243C785A6F01 /* ProductListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7283303047CBE5857AC53726 /* ProductListView.swift */; };
+		3CABCD858F2AD1EAEF26F1DF /* ESCPOSCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE5428F16F54B98CA2964820 /* ESCPOSCommands.swift */; };
+		3E4CEE1B87F86F59B4A552DE /* TSHRetailPOS.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = D07A858C5DD1AD40C5C70CAD /* TSHRetailPOS.xcdatamodeld */; };
+		409BFEA26E1E454C820D62EC /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653253C5DCABA352FC73361F /* MainTabView.swift */; };
+		42DBA4177C13D760225B6C59 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 436EF9114996CE619FBAC6F7 /* GoogleService-Info.plist */; };
+		4B1848403715873352D700F9 /* TSHRetailPOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7B6E58D45730D05E12A9101 /* TSHRetailPOSApp.swift */; };
+		4C6DC113CE497C0FF299B591 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849579BE34AB5874E1D647ED /* DashboardView.swift */; };
+		5F0509DA81FBD09ACD951780 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D2BE06EA2A1AC91DAE6F8B7B /* Assets.xcassets */; };
+		61BBF386826482E237134760 /* CurrencyFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF5BCC13CBAEF0F72D99B5A /* CurrencyFormatter.swift */; };
+		68E38A4DB7A7D9A31906BC62 /* Customer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2456B141892D2003923996D /* Customer.swift */; };
+		6EC2FCD31DEE5023464240C6 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 420479D35F0711725D4E6923 /* Alamofire */; };
+		72E459CD9C249636DA7904C3 /* ReceiptService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FE142D9D59C4E0272AA59B3 /* ReceiptService.swift */; };
+		79BAABC1C721CEBF1B224B8B /* FirestoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAFA14E711D8BF9B313BA575 /* FirestoreService.swift */; };
+		7CD307F64C80384FC3E9BABC /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 372DCC8FFED949F76D470F14 /* Localizable.strings */; };
+		7DB813DCE8CDFF681FAF3F23 /* ZohoBooksService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 945026748820DEF6D364B3C7 /* ZohoBooksService.swift */; };
+		93B4857212B238540DCE2BCB /* Sale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2657958D008F76A4C9D7C11E /* Sale.swift */; };
+		96DBC8DDC10F0321F8593154 /* ZohoConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484E2D94124AB9F4FE264AD5 /* ZohoConfig.swift */; };
+		A5F2B2C95B7127D2D48B89D4 /* CoreDataEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E5AA834C142B776E5E19EE3 /* CoreDataEntities.swift */; };
+		A9329D5B8617819A99A7756F /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A355582C5AF2466DD2A3FE /* Product.swift */; };
+		A9916D4793CD7823EF2C2A33 /* ProductVisionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECB6F4520923D63D825B33F /* ProductVisionService.swift */; };
+		B008BDFEFEBE1B4501DCF31E /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7792C61C9BF8A4BA34EC9183 /* AuthViewModel.swift */; };
+		B680E0CC0F8BAC2419689BBD /* NewSaleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14E325F13818B0B945C38ACF /* NewSaleView.swift */; };
+		B6914A3786E2A29E7A102369 /* Color+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDA0255192446A641FF5785C /* Color+Theme.swift */; };
+		A2D1B8ED7CF04DBCB8B577BD /* TSHDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E6D850E651648439C096E76 /* TSHDesignSystem.swift */; };
+		722BB7618A9346C6A6D23EB5 /* TSHComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926737D5309E4F97BB3376DD /* TSHComponents.swift */; };
+		B6BC1322FD0697307577C443 /* SyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20AB05CA9CDB321E9263397 /* SyncManager.swift */; };
+		BB882B78EEA8E1FDAC921DAE /* PrinterSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20D8B1EEA9EF129FBEA47505 /* PrinterSettingsView.swift */; };
+		BBA0CFCC42005F264145AABF /* CustomerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C05E6F2AC4F82F8356D9DE9 /* CustomerListView.swift */; };
+		C4B2C1428724EE580D3849C4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58692EB777680AE8CED10F18 /* SettingsView.swift */; };
+		C56EE1B4AB85C135CB5C8BD3 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 978C45BA94CB38E230BA3C30 /* PersistenceController.swift */; };
+		C6973080BD0830134B07DDCB /* Payment.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAC30C35F902E6DB52FBF69B /* Payment.swift */; };
+		D5CC5F0A683D4DF025910ECE /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296C9335F137772A6533374B /* NetworkMonitor.swift */; };
+		DA47D516E61012BD0DDF872F /* BarcodeScannerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9791121909CF7F5329D8D2C9 /* BarcodeScannerService.swift */; };
+		DAE5D302C65BBB628BCAB694 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2B9817B83C22C7D7EF9396F2 /* SDWebImageSwiftUI */; };
+		E105AB0AA08466235815C260 /* KeychainAccess in Frameworks */ = {isa = PBXBuildFile; productRef = 5D6B1163E9C09587D529E321 /* KeychainAccess */; };
+		EC164422D209EE611128B695 /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2C5CA69EA9E87BABE9D68FE /* ScannerView.swift */; };
+		F1D5DAE79FB5BC60FCDBCEBB /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3517BBB77BD1F2E4096B84 /* LoginView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		14E325F13818B0B945C38ACF /* NewSaleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSaleView.swift; sourceTree = "<group>"; };
+		1FE142D9D59C4E0272AA59B3 /* ReceiptService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptService.swift; sourceTree = "<group>"; };
+		20D8B1EEA9EF129FBEA47505 /* PrinterSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrinterSettingsView.swift; sourceTree = "<group>"; };
+		2657958D008F76A4C9D7C11E /* Sale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sale.swift; sourceTree = "<group>"; };
+		296C9335F137772A6533374B /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
+		319217DB8E99482C07FC5073 /* ZohoAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZohoAuthService.swift; sourceTree = "<group>"; };
+		336AB06D6983E03BB270424D /* TSHRetailPOS.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = TSHRetailPOS.xcdatamodel; sourceTree = "<group>"; };
+		36F3F8765373B531D6C5A6EA /* TSHRetailPOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TSHRetailPOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		372DCC8FFED949F76D470F14 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
+		38AFDB256907584DEFA31872 /* ZohoSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZohoSetupView.swift; sourceTree = "<group>"; };
+		436EF9114996CE619FBAC6F7 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		484E2D94124AB9F4FE264AD5 /* ZohoConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZohoConfig.swift; sourceTree = "<group>"; };
+		4C05E6F2AC4F82F8356D9DE9 /* CustomerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerListView.swift; sourceTree = "<group>"; };
+		4E5CEF71935557D4F9243407 /* FirebaseAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseAuthService.swift; sourceTree = "<group>"; };
+		58692EB777680AE8CED10F18 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		653253C5DCABA352FC73361F /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		6C3517BBB77BD1F2E4096B84 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		6FCE09A3E2F787FAB99DC9B5 /* SalesHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalesHistoryView.swift; sourceTree = "<group>"; };
+		7283303047CBE5857AC53726 /* ProductListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListView.swift; sourceTree = "<group>"; };
+		74A355582C5AF2466DD2A3FE /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
+		7792C61C9BF8A4BA34EC9183 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		7E5AA834C142B776E5E19EE3 /* CoreDataEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataEntities.swift; sourceTree = "<group>"; };
+		849579BE34AB5874E1D647ED /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		945026748820DEF6D364B3C7 /* ZohoBooksService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZohoBooksService.swift; sourceTree = "<group>"; };
+		978C45BA94CB38E230BA3C30 /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		9791121909CF7F5329D8D2C9 /* BarcodeScannerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerService.swift; sourceTree = "<group>"; };
+		BB57510545038868298AD6F8 /* BluetoothPrinterManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothPrinterManager.swift; sourceTree = "<group>"; };
+		C7B6E58D45730D05E12A9101 /* TSHRetailPOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSHRetailPOSApp.swift; sourceTree = "<group>"; };
+		D20AB05CA9CDB321E9263397 /* SyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncManager.swift; sourceTree = "<group>"; };
+		D2BE06EA2A1AC91DAE6F8B7B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D2C5CA69EA9E87BABE9D68FE /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
+		DE24C88883F0F3DAFC32B682 /* ZohoInventoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZohoInventoryService.swift; sourceTree = "<group>"; };
+		EAC30C35F902E6DB52FBF69B /* Payment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Payment.swift; sourceTree = "<group>"; };
+		EAFA14E711D8BF9B313BA575 /* FirestoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreService.swift; sourceTree = "<group>"; };
+		EDF5BCC13CBAEF0F72D99B5A /* CurrencyFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyFormatter.swift; sourceTree = "<group>"; };
+		EECB6F4520923D63D825B33F /* ProductVisionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductVisionService.swift; sourceTree = "<group>"; };
+		F2456B141892D2003923996D /* Customer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Customer.swift; sourceTree = "<group>"; };
+		F602BF479DA28BEB314AEF60 /* Salesperson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Salesperson.swift; sourceTree = "<group>"; };
+		FDA0255192446A641FF5785C /* Color+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Theme.swift"; sourceTree = "<group>"; };
+		8E6D850E651648439C096E76 /* TSHDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TSHDesignSystem.swift"; sourceTree = "<group>"; };
+		926737D5309E4F97BB3376DD /* TSHComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TSHComponents.swift"; sourceTree = "<group>"; };
+		FE5428F16F54B98CA2964820 /* ESCPOSCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESCPOSCommands.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		88F9D722B554F9626CF986C3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F2C5031701D6D9ACEB563C3 /* FirebaseAuth in Frameworks */,
+				23BA44F9ED6BB38672128FB0 /* FirebaseFirestore in Frameworks */,
+				6EC2FCD31DEE5023464240C6 /* Alamofire in Frameworks */,
+				E105AB0AA08466235815C260 /* KeychainAccess in Frameworks */,
+				DAE5D302C65BBB628BCAB694 /* SDWebImageSwiftUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A31A2E58377794C1F46B02D /* CoreData */ = {
+			isa = PBXGroup;
+			children = (
+				7E5AA834C142B776E5E19EE3 /* CoreDataEntities.swift */,
+				978C45BA94CB38E230BA3C30 /* PersistenceController.swift */,
+				D07A858C5DD1AD40C5C70CAD /* TSHRetailPOS.xcdatamodeld */,
+			);
+			path = CoreData;
+			sourceTree = "<group>";
+		};
+		0DC8B0D2380631AD0946CD17 /* Vision */ = {
+			isa = PBXGroup;
+			children = (
+				9791121909CF7F5329D8D2C9 /* BarcodeScannerService.swift */,
+				EECB6F4520923D63D825B33F /* ProductVisionService.swift */,
+			);
+			path = Vision;
+			sourceTree = "<group>";
+		};
+		2D35F3659B78B22320AD44AA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C7B6E58D45730D05E12A9101 /* TSHRetailPOSApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		2DB9BFD62CDD8D191602832A /* Reports */ = {
+			isa = PBXGroup;
+			children = (
+				6FCE09A3E2F787FAB99DC9B5 /* SalesHistoryView.swift */,
+			);
+			path = Reports;
+			sourceTree = "<group>";
+		};
+		324B60856D1B2E17FCC460DC /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F2456B141892D2003923996D /* Customer.swift */,
+				EAC30C35F902E6DB52FBF69B /* Payment.swift */,
+				74A355582C5AF2466DD2A3FE /* Product.swift */,
+				2657958D008F76A4C9D7C11E /* Sale.swift */,
+				F602BF479DA28BEB314AEF60 /* Salesperson.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		594754AC6CA8D4212C6160F5 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				7792C61C9BF8A4BA34EC9183 /* AuthViewModel.swift */,
+				6C3517BBB77BD1F2E4096B84 /* LoginView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		71C4F5F6B16752C1C16BE041 /* Firebase */ = {
+			isa = PBXGroup;
+			children = (
+				4E5CEF71935557D4F9243407 /* FirebaseAuthService.swift */,
+				EAFA14E711D8BF9B313BA575 /* FirestoreService.swift */,
+			);
+			path = Firebase;
+			sourceTree = "<group>";
+		};
+		7BE748539651B3A5364D08B7 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				849579BE34AB5874E1D647ED /* DashboardView.swift */,
+				653253C5DCABA352FC73361F /* MainTabView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		81405A23C6BBE62264A6D8DD /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				20D8B1EEA9EF129FBEA47505 /* PrinterSettingsView.swift */,
+				58692EB777680AE8CED10F18 /* SettingsView.swift */,
+				38AFDB256907584DEFA31872 /* ZohoSetupView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		8E8F276D1E53FB96730CA433 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				594754AC6CA8D4212C6160F5 /* Auth */,
+				963A3FDE47109883D6FE29D6 /* Customers */,
+				7BE748539651B3A5364D08B7 /* Dashboard */,
+				FD5290F0C25ADA66FC4AA987 /* Products */,
+				2DB9BFD62CDD8D191602832A /* Reports */,
+				A40D27200C613924CCF0BF0F /* Sales */,
+				81405A23C6BBE62264A6D8DD /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		963A3FDE47109883D6FE29D6 /* Customers */ = {
+			isa = PBXGroup;
+			children = (
+				4C05E6F2AC4F82F8356D9DE9 /* CustomerListView.swift */,
+			);
+			path = Customers;
+			sourceTree = "<group>";
+		};
+		9DCE1F6BBB45A6E43614B83A /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				FDA0255192446A641FF5785C /* Color+Theme.swift */,
+				8E6D850E651648439C096E76 /* TSHDesignSystem.swift */,
+				926737D5309E4F97BB3376DD /* TSHComponents.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		A40D27200C613924CCF0BF0F /* Sales */ = {
+			isa = PBXGroup;
+			children = (
+				14E325F13818B0B945C38ACF /* NewSaleView.swift */,
+			);
+			path = Sales;
+			sourceTree = "<group>";
+		};
+		A48603ACB9330167E2E50174 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				EDF5BCC13CBAEF0F72D99B5A /* CurrencyFormatter.swift */,
+				296C9335F137772A6533374B /* NetworkMonitor.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		B33A4EA577A336C2202A7F64 /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				D20AB05CA9CDB321E9263397 /* SyncManager.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		B474EECFE8C8133B487EAEDE /* Zoho */ = {
+			isa = PBXGroup;
+			children = (
+				319217DB8E99482C07FC5073 /* ZohoAuthService.swift */,
+				945026748820DEF6D364B3C7 /* ZohoBooksService.swift */,
+				484E2D94124AB9F4FE264AD5 /* ZohoConfig.swift */,
+				DE24C88883F0F3DAFC32B682 /* ZohoInventoryService.swift */,
+			);
+			path = Zoho;
+			sourceTree = "<group>";
+		};
+		C7382E81BDF4FA7B5606B557 /* Printing */ = {
+			isa = PBXGroup;
+			children = (
+				BB57510545038868298AD6F8 /* BluetoothPrinterManager.swift */,
+				FE5428F16F54B98CA2964820 /* ESCPOSCommands.swift */,
+				1FE142D9D59C4E0272AA59B3 /* ReceiptService.swift */,
+			);
+			path = Printing;
+			sourceTree = "<group>";
+		};
+		D89438A72EE76F3A5E0A1C42 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D2BE06EA2A1AC91DAE6F8B7B /* Assets.xcassets */,
+				436EF9114996CE619FBAC6F7 /* GoogleService-Info.plist */,
+				372DCC8FFED949F76D470F14 /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E085B08B7E4BAF0A084875D9 = {
+			isa = PBXGroup;
+			children = (
+				2D35F3659B78B22320AD44AA /* App */,
+				F57BEC5B9D860E5C3FDBBDF4 /* Core */,
+				8E8F276D1E53FB96730CA433 /* Features */,
+				D89438A72EE76F3A5E0A1C42 /* Resources */,
+				F7DC39FE29D42F994AA26710 /* Services */,
+				A48603ACB9330167E2E50174 /* Utilities */,
+				EF701AC055DF1384BA8A8DEA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EF701AC055DF1384BA8A8DEA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				36F3F8765373B531D6C5A6EA /* TSHRetailPOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F57BEC5B9D860E5C3FDBBDF4 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				0A31A2E58377794C1F46B02D /* CoreData */,
+				9DCE1F6BBB45A6E43614B83A /* Extensions */,
+				324B60856D1B2E17FCC460DC /* Models */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		F7DC39FE29D42F994AA26710 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				71C4F5F6B16752C1C16BE041 /* Firebase */,
+				C7382E81BDF4FA7B5606B557 /* Printing */,
+				B33A4EA577A336C2202A7F64 /* Sync */,
+				0DC8B0D2380631AD0946CD17 /* Vision */,
+				B474EECFE8C8133B487EAEDE /* Zoho */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		FD5290F0C25ADA66FC4AA987 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7283303047CBE5857AC53726 /* ProductListView.swift */,
+				D2C5CA69EA9E87BABE9D68FE /* ScannerView.swift */,
+			);
+			path = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9502689AC751AD45C85BF2A1 /* TSHRetailPOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC474C54968E89A39F6C17FA /* Build configuration list for PBXNativeTarget "TSHRetailPOS" */;
+			buildPhases = (
+				E5AC8FA72E30B7FC9712BEC3 /* Sources */,
+				7D1A6E7522445DF6175B0624 /* Resources */,
+				88F9D722B554F9626CF986C3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TSHRetailPOS;
+			packageProductDependencies = (
+				12146E3CB2BE59C8E2707651 /* FirebaseAuth */,
+				A6E682573C79972053685C06 /* FirebaseFirestore */,
+				420479D35F0711725D4E6923 /* Alamofire */,
+				5D6B1163E9C09587D529E321 /* KeychainAccess */,
+				2B9817B83C22C7D7EF9396F2 /* SDWebImageSwiftUI */,
+			);
+			productName = TSHRetailPOS;
+			productReference = 36F3F8765373B531D6C5A6EA /* TSHRetailPOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		443C0E3153308860794E1569 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					9502689AC751AD45C85BF2A1 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BCAE016718066755D9FF8B3A /* Build configuration list for PBXProject "TSHRetailPOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ar,
+				en,
+			);
+			mainGroup = E085B08B7E4BAF0A084875D9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				66F0ADE333EA00A19F53C4E5 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				5B71DEAB551B64833EC58684 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				21FC00B0621BAAAB4478A5FD /* XCRemoteSwiftPackageReference "KeychainAccess" */,
+				E985047B0A7F8CCE44233E19 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9502689AC751AD45C85BF2A1 /* TSHRetailPOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7D1A6E7522445DF6175B0624 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F0509DA81FBD09ACD951780 /* Assets.xcassets in Resources */,
+				42DBA4177C13D760225B6C59 /* GoogleService-Info.plist in Resources */,
+				7CD307F64C80384FC3E9BABC /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E5AC8FA72E30B7FC9712BEC3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B008BDFEFEBE1B4501DCF31E /* AuthViewModel.swift in Sources */,
+				DA47D516E61012BD0DDF872F /* BarcodeScannerService.swift in Sources */,
+				039465E0EC88556D17AD2DFE /* BluetoothPrinterManager.swift in Sources */,
+				B6914A3786E2A29E7A102369 /* Color+Theme.swift in Sources */,
+				A2D1B8ED7CF04DBCB8B577BD /* TSHDesignSystem.swift in Sources */,
+				722BB7618A9346C6A6D23EB5 /* TSHComponents.swift in Sources */,
+				A5F2B2C95B7127D2D48B89D4 /* CoreDataEntities.swift in Sources */,
+				61BBF386826482E237134760 /* CurrencyFormatter.swift in Sources */,
+				68E38A4DB7A7D9A31906BC62 /* Customer.swift in Sources */,
+				BBA0CFCC42005F264145AABF /* CustomerListView.swift in Sources */,
+				4C6DC113CE497C0FF299B591 /* DashboardView.swift in Sources */,
+				3CABCD858F2AD1EAEF26F1DF /* ESCPOSCommands.swift in Sources */,
+				336BE70D9E9934A3FED0BAD7 /* FirebaseAuthService.swift in Sources */,
+				79BAABC1C721CEBF1B224B8B /* FirestoreService.swift in Sources */,
+				F1D5DAE79FB5BC60FCDBCEBB /* LoginView.swift in Sources */,
+				409BFEA26E1E454C820D62EC /* MainTabView.swift in Sources */,
+				D5CC5F0A683D4DF025910ECE /* NetworkMonitor.swift in Sources */,
+				B680E0CC0F8BAC2419689BBD /* NewSaleView.swift in Sources */,
+				C6973080BD0830134B07DDCB /* Payment.swift in Sources */,
+				C56EE1B4AB85C135CB5C8BD3 /* PersistenceController.swift in Sources */,
+				BB882B78EEA8E1FDAC921DAE /* PrinterSettingsView.swift in Sources */,
+				A9329D5B8617819A99A7756F /* Product.swift in Sources */,
+				366D7DC2D9DA243C785A6F01 /* ProductListView.swift in Sources */,
+				A9916D4793CD7823EF2C2A33 /* ProductVisionService.swift in Sources */,
+				72E459CD9C249636DA7904C3 /* ReceiptService.swift in Sources */,
+				93B4857212B238540DCE2BCB /* Sale.swift in Sources */,
+				0A266CC2C482758BD90A18DA /* SalesHistoryView.swift in Sources */,
+				275D46563187DA59DAF2E453 /* Salesperson.swift in Sources */,
+				EC164422D209EE611128B695 /* ScannerView.swift in Sources */,
+				C4B2C1428724EE580D3849C4 /* SettingsView.swift in Sources */,
+				B6BC1322FD0697307577C443 /* SyncManager.swift in Sources */,
+				3E4CEE1B87F86F59B4A552DE /* TSHRetailPOS.xcdatamodeld in Sources */,
+				4B1848403715873352D700F9 /* TSHRetailPOSApp.swift in Sources */,
+				23DD06F8B6D5E9AF2BC05FC2 /* ZohoAuthService.swift in Sources */,
+				7DB813DCE8CDFF681FAF3F23 /* ZohoBooksService.swift in Sources */,
+				96DBC8DDC10F0321F8593154 /* ZohoConfig.swift in Sources */,
+				1881B6E64AAABDF50D53091C /* ZohoInventoryService.swift in Sources */,
+				304891C3959C00160B3E4C18 /* ZohoSetupView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0E4F002375C63A47D85657B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "TSH POS";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		AEF43AB47715504F0C810BC3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleURLTypes = "<array>\n  <dict>\n    <key>CFBundleURLName</key>\n    <string>com.tsh.retailpos.oauth</string>\n    <key>CFBundleURLSchemes</key>\n    <array>\n      <string>tshpos</string>\n    </array>\n  </dict>\n</array>\n";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "نحتاج البلوتوث للاتصال بالطابعة";
+				INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription = "نحتاج البلوتوث للاتصال بالطابعة";
+				INFOPLIST_KEY_NSCameraUsageDescription = "نحتاج الوصول للكاميرا لمسح الباركود والتعرف على المنتجات";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tsh.retailpos;
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B5750B44E0D610D831D05502 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "TSH POS";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		B902C26DE6EE5175CADCC6A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleURLTypes = "<array>\n  <dict>\n    <key>CFBundleURLName</key>\n    <string>com.tsh.retailpos.oauth</string>\n    <key>CFBundleURLSchemes</key>\n    <array>\n      <string>tshpos</string>\n    </array>\n  </dict>\n</array>\n";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "نحتاج البلوتوث للاتصال بالطابعة";
+				INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription = "نحتاج البلوتوث للاتصال بالطابعة";
+				INFOPLIST_KEY_NSCameraUsageDescription = "نحتاج الوصول للكاميرا لمسح الباركود والتعرف على المنتجات";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tsh.retailpos;
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AC474C54968E89A39F6C17FA /* Build configuration list for PBXNativeTarget "TSHRetailPOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AEF43AB47715504F0C810BC3 /* Debug */,
+				B902C26DE6EE5175CADCC6A4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BCAE016718066755D9FF8B3A /* Build configuration list for PBXProject "TSHRetailPOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0E4F002375C63A47D85657B8 /* Debug */,
+				B5750B44E0D610D831D05502 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		21FC00B0621BAAAB4478A5FD /* XCRemoteSwiftPackageReference "KeychainAccess" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kishikawakatsumi/KeychainAccess";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.2.0;
+			};
+		};
+		5B71DEAB551B64833EC58684 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.0.0;
+			};
+		};
+		66F0ADE333EA00A19F53C4E5 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.8.0;
+			};
+		};
+		E985047B0A7F8CCE44233E19 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SDWebImage/SDWebImageSwiftUI";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		12146E3CB2BE59C8E2707651 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5B71DEAB551B64833EC58684 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		2B9817B83C22C7D7EF9396F2 /* SDWebImageSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E985047B0A7F8CCE44233E19 /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */;
+			productName = SDWebImageSwiftUI;
+		};
+		420479D35F0711725D4E6923 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 66F0ADE333EA00A19F53C4E5 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		5D6B1163E9C09587D529E321 /* KeychainAccess */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 21FC00B0621BAAAB4478A5FD /* XCRemoteSwiftPackageReference "KeychainAccess" */;
+			productName = KeychainAccess;
+		};
+		A6E682573C79972053685C06 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5B71DEAB551B64833EC58684 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCVersionGroup section */
+		D07A858C5DD1AD40C5C70CAD /* TSHRetailPOS.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				336AB06D6983E03BB270424D /* TSHRetailPOS.xcdatamodel */,
+			);
+			currentVersion = 336AB06D6983E03BB270424D /* TSHRetailPOS.xcdatamodel */;
+			path = TSHRetailPOS.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 443C0E3153308860794E1569 /* Project object */;
+}
