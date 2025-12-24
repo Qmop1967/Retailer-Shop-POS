@@ -8,6 +8,7 @@ struct ProductListView: View {
     @State private var showScanner = false
     @State private var showImageRecognition = false
     @State private var isSearchFocused = false
+    @State private var showZohoSetup = false
 
     // Animation States
     @State private var searchBarOpacity: Double = 0
@@ -22,6 +23,16 @@ struct ProductListView: View {
                     .ignoresSafeArea()
 
                 VStack(spacing: 0) {
+                    // Zoho Connection Banner (if not connected)
+                    if viewModel.needsZohoConnection {
+                        zohoConnectionBanner
+                    }
+
+                    // Error Banner
+                    if let error = viewModel.errorMessage {
+                        errorBanner(error)
+                    }
+
                     // Search Bar
                     premiumSearchBar
                         .opacity(searchBarOpacity)
@@ -43,7 +54,10 @@ struct ProductListView: View {
                 }
 
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    sortButton
+                    HStack(spacing: 12) {
+                        refreshButton
+                        sortButton
+                    }
                 }
             }
             .sheet(isPresented: $showScanner) {
@@ -58,6 +72,9 @@ struct ProductListView: View {
                     showImageRecognition = false
                 }
             }
+            .sheet(isPresented: $showZohoSetup) {
+                ZohoSetupView()
+            }
         }
         .environment(\.layoutDirection, .rightToLeft)
         .onAppear {
@@ -65,6 +82,99 @@ struct ProductListView: View {
             viewModel.loadCategories()
             animateEntrance()
         }
+        .refreshable {
+            await viewModel.refreshData()
+        }
+    }
+
+    // MARK: - Zoho Connection Banner
+    private var zohoConnectionBanner: some View {
+        Button {
+            showZohoSetup = true
+            TSHHaptics.impact(.medium)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "link.circle.fill")
+                    .font(.system(size: 20))
+                    .foregroundColor(.white)
+
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("يعرض بيانات تجريبية")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(.white)
+
+                    Text("اضغط لربط Zoho وعرض البيانات الحقيقية")
+                        .font(.caption)
+                        .foregroundColor(.white.opacity(0.9))
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.left")
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(.white.opacity(0.7))
+            }
+            .padding(12)
+            .background(
+                LinearGradient(
+                    colors: [Color.orange, Color.orange.opacity(0.8)],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+        }
+    }
+
+    // MARK: - Error Banner
+    private func errorBanner(_ message: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundColor(.white)
+
+            Text(message)
+                .font(.caption)
+                .foregroundColor(.white)
+                .lineLimit(2)
+
+            Spacer()
+
+            Button {
+                withAnimation {
+                    viewModel.clearError()
+                }
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .foregroundColor(.white.opacity(0.7))
+            }
+        }
+        .padding(12)
+        .background(Color.red)
+    }
+
+    // MARK: - Refresh Button
+    private var refreshButton: some View {
+        Button {
+            TSHHaptics.impact(.light)
+            viewModel.loadProducts()
+            viewModel.loadCategories()
+        } label: {
+            ZStack {
+                Circle()
+                    .fill(TSHColors.backgroundSecondary)
+                    .frame(width: 36, height: 36)
+
+                if viewModel.isLoading {
+                    ProgressView()
+                        .progressViewStyle(CircularProgressViewStyle(tint: TSHColors.gold))
+                        .scaleEffect(0.7)
+                } else {
+                    Image(systemName: "arrow.clockwise")
+                        .font(.system(size: 14))
+                        .foregroundColor(TSHColors.gold)
+                }
+            }
+        }
+        .disabled(viewModel.isLoading)
     }
 
     // MARK: - Entrance Animation
@@ -742,25 +852,106 @@ class ProductListViewModel: ObservableObject {
     @Published var filteredProducts: [Product] = []
     @Published var categories: [ProductCategory] = []
     @Published var isLoading = false
+    @Published var errorMessage: String?
+    @Published var needsZohoConnection = false
+    @Published var lastSyncTime: Date?
 
+    private let zohoAuth = ZohoAuthService.shared
+    private let inventoryService = ZohoInventoryService.shared
+
+    // MARK: - Load Products
     func loadProducts() {
+        guard zohoAuth.isAuthenticated else {
+            needsZohoConnection = true
+            // Load sample data for demo/testing
+            products = Product.samples
+            filteredProducts = products
+            return
+        }
+
+        needsZohoConnection = false
         isLoading = true
-        // TODO: Load from Core Data
-        products = Product.samples
-        filteredProducts = products
-        isLoading = false
+        errorMessage = nil
+
+        Task {
+            do {
+                // Fetch products from Zoho Inventory
+                let zohoProducts = try await inventoryService.fetchAllItems()
+
+                await MainActor.run {
+                    self.products = zohoProducts
+                    self.filteredProducts = zohoProducts
+                    self.lastSyncTime = Date()
+                    self.isLoading = false
+
+                    // Update category product counts
+                    self.updateCategoryCounts()
+                }
+            } catch {
+                await MainActor.run {
+                    self.errorMessage = "فشل تحميل المنتجات: \(error.localizedDescription)"
+                    self.isLoading = false
+
+                    // Fall back to sample data on error
+                    if self.products.isEmpty {
+                        self.products = Product.samples
+                        self.filteredProducts = self.products
+                    }
+                }
+            }
+        }
     }
 
+    // MARK: - Load Categories
     func loadCategories() {
-        // TODO: Load from Core Data
-        categories = [
-            ProductCategory(id: "cat_dairy", name: "منتجات الألبان", productCount: 45),
-            ProductCategory(id: "cat_beverages", name: "المشروبات", productCount: 78),
-            ProductCategory(id: "cat_rice", name: "الأرز", productCount: 23),
-            ProductCategory(id: "cat_snacks", name: "الوجبات الخفيفة", productCount: 120)
-        ]
+        guard zohoAuth.isAuthenticated else {
+            // Sample categories for demo
+            categories = [
+                ProductCategory(id: "cat_dairy", name: "منتجات الألبان", productCount: 45),
+                ProductCategory(id: "cat_beverages", name: "المشروبات", productCount: 78),
+                ProductCategory(id: "cat_rice", name: "الأرز", productCount: 23),
+                ProductCategory(id: "cat_snacks", name: "الوجبات الخفيفة", productCount: 120)
+            ]
+            return
+        }
+
+        Task {
+            do {
+                let zohoCategories = try await inventoryService.fetchCategories()
+
+                await MainActor.run {
+                    self.categories = zohoCategories
+                    self.updateCategoryCounts()
+                }
+            } catch {
+                await MainActor.run {
+                    // Keep sample categories on error
+                    if self.categories.isEmpty {
+                        self.categories = [
+                            ProductCategory(id: "cat_all", name: "الكل", productCount: self.products.count)
+                        ]
+                    }
+                }
+            }
+        }
     }
 
+    // MARK: - Update Category Counts
+    private func updateCategoryCounts() {
+        categories = categories.map { category in
+            var updated = category
+            updated.productCount = products.filter { $0.categoryId == category.id }.count
+            return updated
+        }
+    }
+
+    // MARK: - Refresh Data
+    func refreshData() async {
+        loadProducts()
+        loadCategories()
+    }
+
+    // MARK: - Search Products
     func searchProducts(query: String) {
         if query.isEmpty {
             filteredProducts = products
@@ -773,6 +964,7 @@ class ProductListViewModel: ObservableObject {
         }
     }
 
+    // MARK: - Filter by Category
     func filterByCategory(_ categoryId: String?) {
         if let categoryId = categoryId {
             filteredProducts = products.filter { $0.categoryId == categoryId }
@@ -781,10 +973,40 @@ class ProductListViewModel: ObservableObject {
         }
     }
 
+    // MARK: - Search by Barcode
     func searchByBarcode(_ barcode: String) {
+        // First try local search
         if let product = products.first(where: { $0.barcode == barcode }) {
             filteredProducts = [product]
+            return
         }
+
+        // If not found locally and connected to Zoho, search remotely
+        guard zohoAuth.isAuthenticated else { return }
+
+        Task {
+            do {
+                if let product = try await inventoryService.fetchItemByBarcode(barcode) {
+                    await MainActor.run {
+                        self.filteredProducts = [product]
+                        // Add to local cache if not already there
+                        if !self.products.contains(where: { $0.id == product.id }) {
+                            self.products.append(product)
+                        }
+                    }
+                }
+            } catch {
+                // Barcode not found - show empty results
+                await MainActor.run {
+                    self.filteredProducts = []
+                }
+            }
+        }
+    }
+
+    // MARK: - Clear Error
+    func clearError() {
+        errorMessage = nil
     }
 }
 

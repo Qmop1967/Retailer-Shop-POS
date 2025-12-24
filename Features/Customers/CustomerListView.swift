@@ -6,10 +6,21 @@ struct CustomerListView: View {
     @State private var searchText = ""
     @State private var selectedCustomer: Customer?
     @State private var showPaymentSheet = false
+    @State private var showZohoSetup = false
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
+                // Zoho Connection Banner (if not connected)
+                if viewModel.needsZohoConnection {
+                    zohoConnectionBanner
+                }
+
+                // Error Banner
+                if let error = viewModel.errorMessage {
+                    errorBanner(error)
+                }
+
                 // Search Bar
                 searchBar
 
@@ -19,14 +30,105 @@ struct CustomerListView: View {
             .background(Color.tshBackground)
             .navigationTitle("العملاء")
             .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    refreshButton
+                }
+            }
             .sheet(item: $selectedCustomer) { customer in
                 CustomerDetailSheet(customer: customer)
+            }
+            .sheet(isPresented: $showZohoSetup) {
+                ZohoSetupView()
             }
         }
         .environment(\.layoutDirection, .rightToLeft)
         .onAppear {
             viewModel.loadCustomers()
         }
+        .refreshable {
+            await viewModel.refreshData()
+        }
+    }
+
+    // MARK: - Zoho Connection Banner
+    private var zohoConnectionBanner: some View {
+        Button {
+            showZohoSetup = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "link.circle.fill")
+                    .font(.system(size: 20))
+                    .foregroundColor(.white)
+
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("يعرض بيانات تجريبية")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(.white)
+
+                    Text("اضغط لربط Zoho وعرض العملاء الحقيقيين")
+                        .font(.caption)
+                        .foregroundColor(.white.opacity(0.9))
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.left")
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(.white.opacity(0.7))
+            }
+            .padding(12)
+            .background(
+                LinearGradient(
+                    colors: [Color.orange, Color.orange.opacity(0.8)],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+        }
+    }
+
+    // MARK: - Error Banner
+    private func errorBanner(_ message: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundColor(.white)
+
+            Text(message)
+                .font(.caption)
+                .foregroundColor(.white)
+                .lineLimit(2)
+
+            Spacer()
+
+            Button {
+                withAnimation {
+                    viewModel.clearError()
+                }
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .foregroundColor(.white.opacity(0.7))
+            }
+        }
+        .padding(12)
+        .background(Color.red)
+    }
+
+    // MARK: - Refresh Button
+    private var refreshButton: some View {
+        Button {
+            viewModel.loadCustomers()
+        } label: {
+            if viewModel.isLoading {
+                ProgressView()
+                    .progressViewStyle(CircularProgressViewStyle(tint: .tshPrimary))
+                    .scaleEffect(0.8)
+            } else {
+                Image(systemName: "arrow.clockwise")
+                    .foregroundColor(.tshPrimary)
+            }
+        }
+        .disabled(viewModel.isLoading)
     }
 
     // MARK: - Search Bar
@@ -452,24 +554,94 @@ class CustomerListViewModel: ObservableObject {
     @Published var customers: [Customer] = []
     @Published var filteredCustomers: [Customer] = []
     @Published var isLoading = false
+    @Published var errorMessage: String?
+    @Published var needsZohoConnection = false
+    @Published var lastSyncTime: Date?
 
+    private let zohoAuth = ZohoAuthService.shared
+    private let booksService = ZohoBooksService.shared
+
+    // MARK: - Load Customers
     func loadCustomers() {
+        guard zohoAuth.isAuthenticated else {
+            needsZohoConnection = true
+            // Load sample data for demo/testing
+            customers = Customer.samples
+            filteredCustomers = customers
+            return
+        }
+
+        needsZohoConnection = false
         isLoading = true
-        // TODO: Load from Core Data
-        customers = Customer.samples
-        filteredCustomers = customers
-        isLoading = false
+        errorMessage = nil
+
+        Task {
+            do {
+                // Fetch customers from Zoho Books
+                let zohoCustomers = try await booksService.fetchAllCustomers()
+
+                await MainActor.run {
+                    self.customers = zohoCustomers
+                    self.filteredCustomers = zohoCustomers
+                    self.lastSyncTime = Date()
+                    self.isLoading = false
+                }
+            } catch {
+                await MainActor.run {
+                    self.errorMessage = "فشل تحميل العملاء: \(error.localizedDescription)"
+                    self.isLoading = false
+
+                    // Fall back to sample data on error
+                    if self.customers.isEmpty {
+                        self.customers = Customer.samples
+                        self.filteredCustomers = self.customers
+                    }
+                }
+            }
+        }
     }
 
+    // MARK: - Refresh Data
+    func refreshData() async {
+        loadCustomers()
+    }
+
+    // MARK: - Search Customers
     func searchCustomers(query: String) {
         if query.isEmpty {
             filteredCustomers = customers
         } else {
             filteredCustomers = customers.filter {
                 $0.name.localizedCaseInsensitiveContains(query) ||
-                ($0.phone?.localizedCaseInsensitiveContains(query) ?? false)
+                ($0.phone?.localizedCaseInsensitiveContains(query) ?? false) ||
+                ($0.email?.localizedCaseInsensitiveContains(query) ?? false)
             }
         }
+    }
+
+    // MARK: - Refresh Customer Balance
+    func refreshCustomerBalance(_ customerId: String) async -> Decimal? {
+        guard zohoAuth.isAuthenticated else { return nil }
+
+        do {
+            let balance = try await booksService.getCustomerBalance(customerId: customerId)
+            // Update local customer data
+            if let index = customers.firstIndex(where: { $0.id == customerId }) {
+                customers[index].creditBalance = balance
+                // Update filtered list too
+                if let filteredIndex = filteredCustomers.firstIndex(where: { $0.id == customerId }) {
+                    filteredCustomers[filteredIndex].creditBalance = balance
+                }
+            }
+            return balance
+        } catch {
+            return nil
+        }
+    }
+
+    // MARK: - Clear Error
+    func clearError() {
+        errorMessage = nil
     }
 }
 

@@ -272,60 +272,113 @@ struct DashboardView: View {
 
     // MARK: - Sync Status Section
     private var syncStatusSection: some View {
-        HStack(spacing: 16) {
-            // Connection Status
-            HStack(spacing: 8) {
+        VStack(spacing: 12) {
+            // Zoho Connection Status
+            HStack(spacing: 12) {
+                // Zoho Icon
                 ZStack {
                     Circle()
-                        .fill(networkMonitor.isConnected ? Color.green : Color.red)
-                        .frame(width: 10, height: 10)
+                        .fill(viewModel.isZohoConnected ? Color.green.opacity(0.15) : Color.orange.opacity(0.15))
+                        .frame(width: 40, height: 40)
 
-                    if networkMonitor.isConnected {
-                        Circle()
-                            .fill(Color.green)
-                            .frame(width: 10, height: 10)
-                            .scaleEffect(1.5)
-                            .opacity(0.3)
+                    Image(systemName: viewModel.isZohoConnected ? "checkmark.circle.fill" : "link.circle")
+                        .font(.system(size: 18))
+                        .foregroundColor(viewModel.isZohoConnected ? .green : .orange)
+                }
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Zoho \(viewModel.isZohoConnected ? "متصل" : "غير متصل")")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(TSHColors.textPrimary)
+
+                    if viewModel.isZohoConnected {
+                        Text("\(viewModel.productCount) منتج • \(viewModel.customerCount) عميل")
+                            .font(.caption)
+                            .foregroundColor(TSHColors.textSecondary)
+                    } else {
+                        Text("اضغط لربط حسابك")
+                            .font(.caption)
+                            .foregroundColor(.orange)
                     }
                 }
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(networkMonitor.isConnected ? "متصل" : "غير متصل")
-                        .font(.caption.weight(.medium))
-                        .foregroundColor(TSHColors.textPrimary)
+                Spacer()
 
-                    if let lastSync = syncManager.lastSyncDate {
-                        Text(ArabicDateFormatter.format(lastSync))
-                            .font(.caption2)
-                            .foregroundColor(TSHColors.textSecondary)
+                if !viewModel.isZohoConnected {
+                    NavigationLink {
+                        ZohoSetupView()
+                    } label: {
+                        Text("ربط")
+                            .font(.caption.weight(.semibold))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Capsule().fill(Color.orange))
                     }
                 }
             }
+            .padding(12)
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(TSHColors.backgroundTertiary)
+            )
 
-            Spacer()
+            // Network & Sync Status
+            HStack(spacing: 16) {
+                // Connection Status
+                HStack(spacing: 8) {
+                    ZStack {
+                        Circle()
+                            .fill(networkMonitor.isConnected ? Color.green : Color.red)
+                            .frame(width: 10, height: 10)
 
-            // Pending Items
-            if syncManager.pendingItemsCount > 0 {
-                HStack(spacing: 6) {
-                    Text("\(syncManager.pendingItemsCount)")
-                        .font(.caption.weight(.bold))
-                        .foregroundColor(.white)
-                        .frame(width: 22, height: 22)
-                        .background(Circle().fill(Color.orange))
+                        if networkMonitor.isConnected {
+                            Circle()
+                                .fill(Color.green)
+                                .frame(width: 10, height: 10)
+                                .scaleEffect(1.5)
+                                .opacity(0.3)
+                        }
+                    }
 
-                    Text("بانتظار المزامنة")
-                        .font(.caption)
-                        .foregroundColor(TSHColors.textSecondary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(networkMonitor.isConnected ? "الإنترنت متصل" : "غير متصل")
+                            .font(.caption.weight(.medium))
+                            .foregroundColor(TSHColors.textPrimary)
+
+                        if let lastSync = syncManager.lastSyncDate {
+                            Text(ArabicDateFormatter.format(lastSync))
+                                .font(.caption2)
+                                .foregroundColor(TSHColors.textSecondary)
+                        }
+                    }
                 }
-            } else {
-                HStack(spacing: 6) {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.caption)
-                        .foregroundColor(.green)
 
-                    Text("تمت المزامنة")
-                        .font(.caption)
-                        .foregroundColor(TSHColors.textSecondary)
+                Spacer()
+
+                // Pending Items
+                if syncManager.pendingItemsCount > 0 {
+                    HStack(spacing: 6) {
+                        Text("\(syncManager.pendingItemsCount)")
+                            .font(.caption.weight(.bold))
+                            .foregroundColor(.white)
+                            .frame(width: 22, height: 22)
+                            .background(Circle().fill(Color.orange))
+
+                        Text("بانتظار المزامنة")
+                            .font(.caption)
+                            .foregroundColor(TSHColors.textSecondary)
+                    }
+                } else {
+                    HStack(spacing: 6) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.caption)
+                            .foregroundColor(.green)
+
+                        Text("تمت المزامنة")
+                            .font(.caption)
+                            .foregroundColor(TSHColors.textSecondary)
+                    }
                 }
             }
         }
@@ -634,9 +687,18 @@ class DashboardViewModel: ObservableObject {
     )
     @Published var recentSales: [Sale] = []
     @Published var isLoading = false
+    @Published var isZohoConnected = false
+    @Published var productCount = 0
+    @Published var customerCount = 0
+
+    private let zohoAuth = ZohoAuthService.shared
+    private let inventoryService = ZohoInventoryService.shared
+    private let booksService = ZohoBooksService.shared
 
     func loadTodaySummary(salespersonId: String) {
-        // TODO: Load from Core Data
+        // Check Zoho connection status
+        isZohoConnected = zohoAuth.isAuthenticated
+
         // For now, using sample data
         summary = DailySummary(
             salespersonId: salespersonId,
@@ -648,13 +710,43 @@ class DashboardViewModel: ObservableObject {
         )
 
         recentSales = [Sale.sample]
+
+        // Load counts if connected to Zoho
+        if isZohoConnected {
+            Task {
+                await loadZohoCounts()
+            }
+        }
+    }
+
+    // MARK: - Load Zoho Counts
+    private func loadZohoCounts() async {
+        do {
+            let products = try await inventoryService.fetchAllItems()
+            let customers = try await booksService.fetchAllCustomers()
+
+            await MainActor.run {
+                self.productCount = products.count
+                self.customerCount = customers.count
+            }
+        } catch {
+            // Silently fail - just won't show counts
+            print("Failed to load Zoho counts: \(error)")
+        }
     }
 
     func refreshData() async {
         isLoading = true
         TSHHaptics.impact(.light)
-        // TODO: Refresh from Zoho/Firebase
-        try? await Task.sleep(nanoseconds: 1_000_000_000)
+
+        // Check Zoho connection
+        isZohoConnected = zohoAuth.isAuthenticated
+
+        if isZohoConnected {
+            await loadZohoCounts()
+        }
+
+        try? await Task.sleep(nanoseconds: 500_000_000)
         isLoading = false
         TSHHaptics.notification(.success)
     }
